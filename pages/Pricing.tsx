@@ -5,8 +5,8 @@ import { TIERS } from '../constants';
 const Pricing: React.FC = () => {
   return (
     <div className="animate-fade-in pt-24 pb-20">
-      <div className="text-center px-4 mb-16">
-        <h1 className="text-5xl font-bold mb-6">Invest In Your Future</h1>
+      <div className="text-center px-4 sm:px-6 lg:px-8 mb-16">
+        <h1 className="text-4xl sm:text-5xl font-bold mb-6">Invest In Your Future</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
           Choose the tier that fits your goals. Whether you want a side hustle or a full-time empire, we have a path for you.
         </p>

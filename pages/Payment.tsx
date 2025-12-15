@@ -3,13 +3,13 @@ import Button from '../components/Button';
 
 const Payment: React.FC = () => {
   return (
-    <div className="animate-fade-in pt-24 pb-20 max-w-3xl mx-auto px-4">
+    <div className="animate-fade-in pt-24 pb-20 max-w-3xl mx-auto px-4 sm:px-6">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold mb-4">Payment Instructions</h1>
         <p className="text-gray-600">Secure your spot in the HeematLux training program.</p>
       </div>
 
-      <div className="bg-white shadow-lg p-8 md:p-12 border border-gray-100">
+      <div className="bg-white shadow-lg p-6 md:p-12 border border-gray-100">
         <ol className="relative border-l border-gold-200 ml-4 space-y-12">
           <li className="mb-10 ml-6">
             <span className="absolute flex items-center justify-center w-8 h-8 bg-gold-400 rounded-full -left-4 ring-4 ring-white text-white font-bold">1</span>
@@ -19,7 +19,7 @@ const Payment: React.FC = () => {
                <p className="text-sm text-gray-500 uppercase tracking-wide">Bank Name</p>
                <p className="font-bold text-lg mb-2">GT Bank</p>
                <p className="text-sm text-gray-500 uppercase tracking-wide">Account Number</p>
-               <p className="font-mono font-bold text-2xl tracking-wider text-luxury-black mb-2">0515583770</p>
+               <p className="font-mono font-bold text-2xl tracking-wider text-luxury-black mb-2 break-all">0515583770</p>
                <p className="text-sm text-gray-500 uppercase tracking-wide">Account Name</p>
                <p className="font-bold text-lg">Rahimatu Ahmed</p>
             </div>

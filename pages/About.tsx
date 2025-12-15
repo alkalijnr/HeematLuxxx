@@ -7,8 +7,8 @@ const About: React.FC = () => {
     <div className="animate-fade-in pt-24">
       {/* Header */}
       <div className="bg-luxury-gray py-20">
-        <div className="max-w-7xl mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-4">Our Essence</h1>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-4xl sm:text-5xl font-bold mb-4">Our Essence</h1>
           <p className="text-gray-600 max-w-2xl mx-auto">Where tradition meets modern luxury, and art meets enterprise.</p>
         </div>
       </div>
@@ -31,10 +31,10 @@ const About: React.FC = () => {
             </div>
           </div>
            <div className="grid grid-cols-2 gap-4">
-            <div className="w-full h-64 bg-luxury-black rounded-sm mt-8 shadow-lg flex items-center justify-center">
+            <div className="w-full h-48 sm:h-64 bg-luxury-black rounded-sm mt-8 shadow-lg flex items-center justify-center">
                 <span className="text-gold-400 text-sm uppercase tracking-widest">Artistry</span>
             </div>
-            <div className="w-full h-64 bg-gold-400 rounded-sm shadow-lg flex items-center justify-center">
+            <div className="w-full h-48 sm:h-64 bg-gold-400 rounded-sm shadow-lg flex items-center justify-center">
                 <span className="text-white text-sm uppercase tracking-widest">Business</span>
             </div>
           </div>
@@ -43,9 +43,9 @@ const About: React.FC = () => {
 
       {/* Partnership */}
       <section className="py-20 bg-luxury-black text-white">
-        <div className="max-w-7xl mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
            <h2 className="text-gold-400 uppercase tracking-widest text-sm mb-4">A Powerful Alliance</h2>
-           <h3 className="text-4xl mb-8">HeematLux x HennaEarner</h3>
+           <h3 className="text-3xl sm:text-4xl mb-8">HeematLux x HennaEarner</h3>
            <p className="max-w-3xl mx-auto text-gray-300 leading-relaxed mb-12">
              We have partnered with HennaEarner to bring you a curriculum that is not only artistically superior but commercially viable. HennaEarner brings the viral marketing strategies and community growth hacks that modern artists need to survive in the digital age.
            </p>
@@ -67,7 +67,7 @@ const About: React.FC = () => {
       </section>
 
       {/* Philosophy */}
-      <section className="py-20 max-w-7xl mx-auto px-4">
+      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold mb-4">Why Henna is Profitable</h2>
           <p className="text-gray-600">Especially in Nigeria, and especially now.</p>

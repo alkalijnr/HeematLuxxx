@@ -45,7 +45,7 @@ const Home: React.FC = () => {
   return (
     <div className="animate-fade-in overflow-hidden">
       {/* Hero Section */}
-      <section className="relative h-[95vh] flex items-center justify-center overflow-hidden bg-luxury-dark">
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-luxury-dark py-24 md:py-0">
         
         {/* Video Background */}
         <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
@@ -71,23 +71,23 @@ const Home: React.FC = () => {
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl pointer-events-none animate-pulse"></div>
         <div className="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-gold-300/5 rounded-full blur-3xl pointer-events-none"></div>
         
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto mt-12">
+        <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto mt-12">
           <div className="mb-6 inline-flex items-center space-x-2 px-6 py-2 border border-gold-400/50 rounded-full bg-black/40 backdrop-blur-md animate-fade-in-down shadow-lg shadow-gold-900/20">
              <span className="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
              <span className="text-gold-200 text-xs tracking-[0.2em] uppercase font-bold">January Cohort: Start Immediately</span>
           </div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight drop-shadow-lg">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-8 leading-tight drop-shadow-lg">
             Turn Your Art <br/> Into <span className="gold-text-gradient italic">Wealth</span>
           </h1>
-          <p className="text-lg md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg md:text-2xl text-gray-200 mb-10 font-light max-w-3xl mx-auto leading-relaxed px-4">
             Classes start immediately in January. Master the craft and finish your training before the Ramadan rush.
           </p>
-          <div className="flex flex-col md:flex-row gap-6 justify-center">
-            <Link to="/pricing">
-              <Button className="w-full md:w-auto min-w-[220px] py-4 text-base shadow-gold-500/20 shadow-2xl">Start Classes Now</Button>
+          <div className="flex flex-col sm:flex-row gap-6 justify-center px-4">
+            <Link to="/pricing" className="w-full sm:w-auto">
+              <Button className="w-full py-4 text-base shadow-gold-500/20 shadow-2xl">Start Classes Now</Button>
             </Link>
-            <Link to="/about">
-              <Button variant="outline" className="w-full md:w-auto min-w-[220px] py-4 text-base border-white text-white hover:bg-white hover:text-luxury-black">How It Works</Button>
+            <Link to="/about" className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full py-4 text-base border-white text-white hover:bg-white hover:text-luxury-black">How It Works</Button>
             </Link>
           </div>
           <p className="mt-8 text-white/60 text-sm">Join 500+ students • Finish Before Ramadan • Instant Access</p>
@@ -97,15 +97,16 @@ const Home: React.FC = () => {
       {/* Partnership Banner */}
       <section className="bg-gold-50 py-16 relative">
         <div className="absolute inset-0 bg-pattern-grid opacity-30"></div>
-        <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <p className="text-luxury-dark uppercase tracking-widest text-xs mb-4 text-gray-500">In Exclusive Partnership With</p>
-          <div className="flex justify-center items-center space-x-4 mb-4">
+          <div className="flex flex-col sm:flex-row justify-center items-center space-y-2 sm:space-y-0 sm:space-x-4 mb-4">
              <span className="font-bold text-2xl md:text-3xl text-luxury-black">HeematLux</span>
-             <span className="text-gold-500 text-2xl">×</span>
+             <span className="hidden sm:inline text-gold-500 text-2xl">×</span>
+             <span className="sm:hidden text-gold-500 text-xl">+</span>
              <span className="font-bold text-2xl md:text-3xl text-luxury-black">HennaEarner</span>
           </div>
           <div className="w-24 h-0.5 bg-gold-400 mx-auto mt-4 mb-6"></div>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg">
+          <p className="text-gray-600 max-w-2xl mx-auto text-lg px-4">
             Combining <span className="font-bold text-luxury-black">luxury bridal techniques</span> with <span className="font-bold text-luxury-black">viral marketing strategies</span>. We don't just teach you how to draw; we teach you how to get booked.
           </p>
         </div>
@@ -146,8 +147,8 @@ const Home: React.FC = () => {
       {/* Why Choose Us */}
       <section className="py-20 bg-luxury-gray relative">
         <div className="absolute inset-0 bg-pattern-luxury opacity-[0.03]"></div>
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
-           <div className="h-96 rounded-sm shadow-2xl shadow-gold-900/10 overflow-hidden relative group border border-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+           <div className="h-64 sm:h-80 md:h-96 rounded-sm shadow-2xl shadow-gold-900/10 overflow-hidden relative group border border-white">
              <img 
                src="https://images.unsplash.com/photo-1598394625234-712808c148e6?q=80&w=800&auto=format&fit=crop" 
                alt="Premium Henna Quality" 
@@ -213,9 +214,13 @@ const Home: React.FC = () => {
           </div>
           
           <div className="text-center mt-12">
-            <p className="text-gray-500 text-sm flex items-center justify-center gap-2">
-              <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
-              Secure Bank Transfer Payment • 100% Satisfaction Guarantee
+            <p className="text-gray-500 text-sm flex flex-col sm:flex-row items-center justify-center gap-2">
+              <span className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" /></svg>
+                Secure Bank Transfer Payment
+              </span>
+              <span className="hidden sm:inline">•</span>
+              <span>100% Satisfaction Guarantee</span>
             </p>
           </div>
         </div>
@@ -226,7 +231,7 @@ const Home: React.FC = () => {
         {/* Decorative elements */}
         <div className="absolute top-10 left-10 text-[200px] text-gray-50 opacity-[0.03] font-serif leading-none select-none">“</div>
 
-         <div className="max-w-7xl mx-auto px-4 relative z-10">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
              <h2 className="text-3xl md:text-4xl text-luxury-black font-bold">Success Stories</h2>
              <p className="text-gray-600 mt-2">Real women, real earnings.</p>
@@ -251,9 +256,9 @@ const Home: React.FC = () => {
       {/* Final CTA */}
       <section className="py-24 bg-luxury-gradient text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern-luxury opacity-10 mix-blend-overlay"></div>
-        <div className="max-w-3xl mx-auto px-4 relative z-10">
-          <h2 className="text-4xl font-bold mb-6 text-luxury-black">Start January. Finish Before Ramadan.</h2>
-          <p className="text-luxury-black/80 mb-10 text-xl font-medium">The biggest earning season of the year is approaching. Make sure you are ready.</p>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-6 text-luxury-black">Start January. Finish Before Ramadan.</h2>
+          <p className="text-luxury-black/80 mb-10 text-lg sm:text-xl font-medium">The biggest earning season of the year is approaching. Make sure you are ready.</p>
           <Link to="/pricing">
              <Button className="px-12 py-4 text-lg bg-luxury-black text-white hover:bg-gray-800 shadow-xl border border-luxury-black/20">Enroll Now</Button>
           </Link>

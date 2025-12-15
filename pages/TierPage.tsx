@@ -25,11 +25,11 @@ const TierPage: React.FC = () => {
         {/* Background Overlay for Texture */}
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-luxury-black via-gray-900 to-luxury-black"></div>
 
-        <div className="max-w-7xl mx-auto px-4 relative z-10 flex flex-col md:flex-row items-center gap-12">
-          <div className="flex-1">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
+          <div className="flex-1 text-center md:text-left">
              <span className="text-gold-400 tracking-widest uppercase text-sm font-bold mb-2 block">The {tier.name} Program</span>
              <h1 className="text-4xl md:text-6xl font-bold mb-6">{tier.tagline}</h1>
-             <p className="text-gray-300 text-lg max-w-xl">{tier.description}</p>
+             <p className="text-gray-300 text-lg max-w-xl mx-auto md:mx-0">{tier.description}</p>
           </div>
           <div className="flex-1 flex justify-center">
              <div className="bg-white/10 p-2 rounded-full border border-gold-500/30 backdrop-blur-sm">
@@ -54,7 +54,7 @@ const TierPage: React.FC = () => {
             </section>
 
             {/* What's Included */}
-            <section className="bg-gold-50 p-8 rounded-sm border border-gold-100">
+            <section className="bg-gold-50 p-6 sm:p-8 rounded-sm border border-gold-100">
               <h3 className="text-2xl font-bold mb-6">What's Included</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {tier.includes.map((item, i) => (
@@ -72,7 +72,7 @@ const TierPage: React.FC = () => {
               <ul className="space-y-4">
                 {tier.benefits.map((benefit, i) => (
                    <li key={i} className="flex items-center text-lg text-gray-700">
-                     <span className="w-2 h-2 bg-gold-400 rounded-full mr-4"></span>
+                     <span className="w-2 h-2 flex-shrink-0 bg-gold-400 rounded-full mr-4"></span>
                      {benefit}
                    </li>
                 ))}
@@ -125,7 +125,7 @@ const TierPage: React.FC = () => {
 
               <div className="bg-gray-50 p-4 mb-6 rounded border border-dashed border-gray-300">
                 <p className="text-xs text-center text-gray-500 uppercase mb-2">Bank Transfer Details</p>
-                <p className="font-mono text-center font-bold text-lg text-gray-800">0515583770</p>
+                <p className="font-mono text-center font-bold text-lg text-gray-800 break-all">0515583770</p>
                 <p className="text-center text-sm text-gray-600">GT Bank • Rahimatu Ahmed</p>
               </div>
 

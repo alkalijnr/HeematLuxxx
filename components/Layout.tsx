@@ -12,8 +12,6 @@ const Layout: React.FC = () => {
     window.scrollTo(0, 0);
 
     // 2. Disable browser's default scroll restoration behavior
-    // This prevents the browser from jumping down to previous scroll positions (like the Programs section)
-    // when the user refreshes the page.
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual';
     }
@@ -27,9 +25,10 @@ const Layout: React.FC = () => {
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    // Ensure scroll to top on route change as well
     window.scrollTo(0, 0);
   }, [location]);
+
+  const isHome = location.pathname === '/';
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-luxury-black bg-white">
@@ -42,17 +41,17 @@ const Layout: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-full">
             <Link to="/" className="z-50">
-              <span className={`text-2xl tracking-widest font-bold ${isScrolled ? 'text-luxury-black' : 'text-luxury-black'}`}>
+              <span className={`text-2xl tracking-widest font-bold ${isScrolled || !isHome ? 'text-luxury-black' : 'text-white'}`}>
                 HEEMAT<span className="text-gold-500">LUX</span>
               </span>
             </Link>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex space-x-8 items-center">
-              <NavLink to="/" label="Home" />
-              <NavLink to="/about" label="About" />
-              <NavLink to="/pricing" label="Programs" />
-              <NavLink to="/contact" label="Contact" />
+              <NavLink to="/" label="Home" isScrolled={isScrolled} isHome={isHome} />
+              <NavLink to="/about" label="About" isScrolled={isScrolled} isHome={isHome} />
+              <NavLink to="/pricing" label="Programs" isScrolled={isScrolled} isHome={isHome} />
+              <NavLink to="/contact" label="Contact" isScrolled={isScrolled} isHome={isHome} />
               <Link to="/pricing">
                 <Button variant="primary" className="px-6 py-2 text-xs">Start Now</Button>
               </Link>
@@ -62,11 +61,11 @@ const Layout: React.FC = () => {
             <div className="md:hidden flex items-center z-50">
               <button 
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-luxury-black focus:outline-none"
+                className={`${(isScrolled || !isHome) && !mobileMenuOpen ? 'text-luxury-black' : 'text-gold-500'} focus:outline-none`}
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   {mobileMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" className="text-luxury-black" />
                   ) : (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   )}
@@ -79,10 +78,10 @@ const Layout: React.FC = () => {
         {/* Mobile Menu Overlay */}
         {mobileMenuOpen && (
           <div className="fixed inset-0 bg-white z-40 flex flex-col items-center justify-center space-y-8 animate-fade-in-down">
-             <NavLink to="/" label="Home" onClick={() => setMobileMenuOpen(false)} />
-             <NavLink to="/about" label="About" onClick={() => setMobileMenuOpen(false)} />
-             <NavLink to="/pricing" label="Programs" onClick={() => setMobileMenuOpen(false)} />
-             <NavLink to="/contact" label="Contact" onClick={() => setMobileMenuOpen(false)} />
+             <NavLink to="/" label="Home" onClick={() => setMobileMenuOpen(false)} isMobile />
+             <NavLink to="/about" label="About" onClick={() => setMobileMenuOpen(false)} isMobile />
+             <NavLink to="/pricing" label="Programs" onClick={() => setMobileMenuOpen(false)} isMobile />
+             <NavLink to="/contact" label="Contact" onClick={() => setMobileMenuOpen(false)} isMobile />
              <Link to="/pricing" onClick={() => setMobileMenuOpen(false)}>
                 <Button variant="primary">Start Learning</Button>
              </Link>
@@ -134,15 +133,38 @@ const Layout: React.FC = () => {
   );
 };
 
-const NavLink: React.FC<{ to: string, label: string, onClick?: () => void }> = ({ to, label, onClick }) => (
-  <Link 
-    to={to} 
-    onClick={onClick}
-    className="text-luxury-black hover:text-gold-600 transition-colors uppercase text-xs tracking-widest font-medium"
-  >
-    {label}
-  </Link>
-);
+interface NavLinkProps {
+  to: string;
+  label: string;
+  onClick?: () => void;
+  isScrolled?: boolean;
+  isHome?: boolean;
+  isMobile?: boolean;
+}
+
+const NavLink: React.FC<NavLinkProps> = ({ to, label, onClick, isScrolled, isHome, isMobile }) => {
+  let textColor = 'text-luxury-black';
+  
+  if (!isMobile) {
+    if (!isScrolled && isHome) {
+      textColor = 'text-white hover:text-gold-400';
+    } else {
+      textColor = 'text-luxury-black hover:text-gold-600';
+    }
+  } else {
+    textColor = 'text-luxury-black hover:text-gold-600';
+  }
+
+  return (
+    <Link 
+      to={to} 
+      onClick={onClick}
+      className={`${textColor} transition-colors uppercase text-xs tracking-widest font-medium`}
+    >
+      {label}
+    </Link>
+  );
+};
 
 const SocialLink: React.FC<{ href: string, label: string }> = ({ href, label }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gold-400 transition">
